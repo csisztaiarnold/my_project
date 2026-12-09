@@ -31,13 +31,17 @@ def main(args):
         removed = todos.pop(int(args[1]) - 1)
         save(todos)
         print(f"Removed: {removed['text']}")
+    elif cmd == "clear":
+        remaining = [t for t in todos if not t["done"]]
+        save(remaining)
+        print(f"Cleared {len(todos) - len(remaining)} completed item(s).")
     elif cmd == "list":
         if not todos:
             print("Nothing to do!")
         for i, t in enumerate(todos, 1):
             print(f"{i}. [{'x' if t['done'] else ' '}] {t['text']}")
     else:
-        print("Usage: todo.py [list | add <text> | done <n> | remove <n>]")
+        print("Usage: todo.py [list | add <text> | done <n> | remove <n> | clear]")
 
 
 if __name__ == "__main__":

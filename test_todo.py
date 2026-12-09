@@ -24,6 +24,13 @@ class TodoTests(unittest.TestCase):
         todo.main(["remove", "1"])
         self.assertEqual(todo.load(), [])
 
+    def test_clear_removes_only_done(self):
+        todo.main(["add", "Finished"])
+        todo.main(["add", "Open"])
+        todo.main(["done", "1"])
+        todo.main(["clear"])
+        self.assertEqual(todo.load(), [{"text": "Open", "done": False}])
+
 
 if __name__ == "__main__":
     unittest.main()
