@@ -1,6 +1,8 @@
 # my_project
 
-A minimal command-line todo app.
+A minimal command-line todo app, written in plain Python with no dependencies.
+
+Run the tests with `python3 -m unittest`.
 
 ```bash
 python3 todo.py add Buy milk
