@@ -36,6 +36,12 @@ class TodoTests(unittest.TestCase):
         todo.main(["edit", "1", "Buy", "oat", "milk"])
         self.assertEqual(todo.load(), [{"text": "Buy oat milk", "done": False}])
 
+    def test_undo_reopens_item(self):
+        todo.main(["add", "Oops"])
+        todo.main(["done", "1"])
+        todo.main(["undo", "1"])
+        self.assertEqual(todo.load(), [{"text": "Oops", "done": False}])
+
 
 if __name__ == "__main__":
     unittest.main()

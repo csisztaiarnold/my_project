@@ -27,6 +27,10 @@ def main(args):
         todos[int(args[1]) - 1]["done"] = True
         save(todos)
         print("Marked as done.")
+    elif cmd == "undo" and len(args) > 1:
+        todos[int(args[1]) - 1]["done"] = False
+        save(todos)
+        print("Marked as not done.")
     elif cmd == "remove" and len(args) > 1:
         removed = todos.pop(int(args[1]) - 1)
         save(todos)
@@ -46,7 +50,7 @@ def main(args):
         for i, t in enumerate(todos, 1):
             print(f"{i}. [{'x' if t['done'] else ' '}] {t['text']}")
     else:
-        print("Usage: todo.py [list | add <text> | done <n> | remove <n> | edit <n> <text> | clear]")
+        print("Usage: todo.py [list | add <text> | done <n> | undo <n> | remove <n> | edit <n> <text> | clear]")
 
 
 if __name__ == "__main__":
