@@ -31,6 +31,11 @@ def main(args):
         removed = todos.pop(int(args[1]) - 1)
         save(todos)
         print(f"Removed: {removed['text']}")
+    elif cmd == "edit" and len(args) > 2:
+        item = todos[int(args[1]) - 1]
+        old, item["text"] = item["text"], " ".join(args[2:])
+        save(todos)
+        print(f"Renamed: {old} -> {item['text']}")
     elif cmd == "clear":
         remaining = [t for t in todos if not t["done"]]
         save(remaining)
@@ -41,7 +46,7 @@ def main(args):
         for i, t in enumerate(todos, 1):
             print(f"{i}. [{'x' if t['done'] else ' '}] {t['text']}")
     else:
-        print("Usage: todo.py [list | add <text> | done <n> | remove <n> | clear]")
+        print("Usage: todo.py [list | add <text> | done <n> | remove <n> | edit <n> <text> | clear]")
 
 
 if __name__ == "__main__":

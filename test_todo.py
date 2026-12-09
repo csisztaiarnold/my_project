@@ -31,6 +31,11 @@ class TodoTests(unittest.TestCase):
         todo.main(["clear"])
         self.assertEqual(todo.load(), [{"text": "Open", "done": False}])
 
+    def test_edit_renames_item(self):
+        todo.main(["add", "Buy milk"])
+        todo.main(["edit", "1", "Buy", "oat", "milk"])
+        self.assertEqual(todo.load(), [{"text": "Buy oat milk", "done": False}])
+
 
 if __name__ == "__main__":
     unittest.main()
