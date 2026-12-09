@@ -37,9 +37,12 @@ def main(args):
         print(f"Cleared {len(todos) - len(remaining)} completed item(s).")
     elif cmd == "list":
         if not todos:
-            print("Nothing to do!")
+            print("Nothing to do. Enjoy your day!")
+            return
         for i, t in enumerate(todos, 1):
             print(f"{i}. [{'x' if t['done'] else ' '}] {t['text']}")
+        done = sum(t["done"] for t in todos)
+        print(f"\n{done}/{len(todos)} done")
     else:
         print("Usage: todo.py [list | add <text> | done <n> | remove <n> | clear]")
 
