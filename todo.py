@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""A tiny command-line todo app."""
+"""A tiny command-line todo app.
+
+Todos are stored in todos.json next to this script.
+"""
 import json
 import sys
 from pathlib import Path
@@ -24,9 +27,10 @@ def main(args):
         save(todos)
         print(f"Added: {todos[-1]['text']}")
     elif cmd == "done" and len(args) > 1:
-        todos[int(args[1]) - 1]["done"] = True
+        item = todos[int(args[1]) - 1]
+        item["done"] = True
         save(todos)
-        print("Marked as done.")
+        print(f"Done: {item['text']}")
     elif cmd == "remove" and len(args) > 1:
         removed = todos.pop(int(args[1]) - 1)
         save(todos)
